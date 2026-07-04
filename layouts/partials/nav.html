@@ -8,7 +8,7 @@
       <a class="lnk{{ if $active }} active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
       {{- end }}
     </span>
-    {{- if and .IsHome site.Params.duality.enable }}
+    {{- if site.Params.duality.enable }}
     <span class="switch" id="switch" role="switch" aria-label="Switch to Hacker mode" aria-checked="false" tabindex="0">
       <span class="prod on">{{ site.Params.duality.product.label | default "Product" }}</span><span class="hack">{{ site.Params.duality.hacker.label | default "Hacker" }}</span>
     </span>
