@@ -1,7 +1,6 @@
 {{ define "main" }}
 <header class="sub-hero">
-  {{ partial "back.html" . }}
-  <div class="tag">{{ .Params.tag | default (printf "// %s" (.Section | default "page")) }}</div>
+  {{ partial "breadcrumb.html" . }}
   <h1>{{ .Title }}<span class="dot">.</span></h1>
   {{- with .Params.lede }}<p class="soon">{{ . | safeHTML }}</p>{{ end }}
   {{- if not .Date.IsZero }}

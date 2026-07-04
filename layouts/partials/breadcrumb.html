@@ -1,0 +1,13 @@
+{{- /* conceptual eyebrow: the tag line IS the path. Segments link up the
+       hierarchy; the current page's segment stays plain text.
+       front-matter `tag` overrides with a plain label. */}}
+{{- if .Params.tag }}
+<div class="tag">{{ .Params.tag }}</div>
+{{- else if and .Parent (not .Parent.IsHome) }}
+<div class="tag">// <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title | lower }}</a>
+{{- if not .Date.IsZero }} / <a href="{{ "archives/" | relURL }}#{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</a>
+{{- else }} / {{ .Title | lower }}
+{{- end }}</div>
+{{- else }}
+<div class="tag">// {{ .Title | lower }}</div>
+{{- end }}

@@ -1,7 +1,6 @@
 {{ define "main" }}
 <header class="sub-hero">
-  {{ partial "back.html" . }}
-  <div class="tag">// {{ .Data.Singular }}</div>
+  <div class="tag">// <a href="{{ .Parent.RelPermalink }}">{{ .Data.Plural }}</a> / {{ .Title | lower }}</div>
   <h1>{{ .Title }}<span class="dot">.</span></h1>
 </header>
 
