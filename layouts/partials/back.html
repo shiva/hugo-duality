@@ -1,0 +1,12 @@
+{{- /* way back, shown at the top of sub-pages: front-matter `back: {url, text}`
+       wins; regular pages in a section fall back to their section list;
+       everything else to home */}}
+{{- with .Params.back }}
+<a class="back back-top" href="{{ .url | default "/" }}">◂ {{ .text | default "back" }}</a>
+{{- else }}
+{{- if and (eq .Kind "page") .Parent (not .Parent.IsHome) }}
+<a class="back back-top" href="{{ .Parent.RelPermalink }}">◂ {{ .Parent.Title | lower }}</a>
+{{- else }}
+<a class="back back-top" href="{{ "/" | relURL }}">◂ back</a>
+{{- end }}
+{{- end }}
