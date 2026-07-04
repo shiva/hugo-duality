@@ -1,17 +1,24 @@
 {{ define "main" }}
 <header class="sub-hero">
-  <div class="tag">// {{ .Section | default "page" }}</div>
+  <div class="tag">{{ .Params.tag | default (printf "// %s" (.Section | default "page")) }}</div>
   <h1>{{ .Title }}<span class="dot">.</span></h1>
+  {{- with .Params.lede }}<p class="soon">{{ . | safeHTML }}</p>{{ end }}
+  {{- if not .Date.IsZero }}
   <div class="meta">
-    {{- if not .Date.IsZero }}<span>{{ .Date.Format "January 2, 2006" }}</span>{{ end }}
+    <span>{{ .Date.Format "January 2, 2006" }}</span>
     {{- with .Params.categories }} · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a class="mlk" href="{{ printf "/categories/%s/" ($c | urlize) | relURL }}">{{ $c }}</a>{{ end }}{{ end }}
     {{- if .ReadingTime }} · {{ .ReadingTime }} min{{ end }}
   </div>
+  {{- end }}
+  {{- with .Params.cta }}<a class="cvbtn" href="{{ .url }}">{{ .text }}</a>{{ end }}
 </header>
 
+{{- with .Content }}
 <article class="content">
-  {{ .Content }}
+  {{ . }}
 </article>
+{{- end }}
+{{- with .Params.back }}<a class="back" href="{{ .url | default "/" }}">◂ {{ .text | default "back home" }}</a>{{ end }}
 
 {{- with .Params.tags }}
 <div class="tagrow">

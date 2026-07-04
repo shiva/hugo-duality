@@ -59,7 +59,8 @@
 
 {{- with $d.recent }}
 {{- if .enable }}
-{{- $posts := where site.RegularPages "Section" (.section | default "posts") }}
+{{- $sec := .section | default "posts" }}
+{{- $posts := where site.RegularPages "Section" $sec }}
 {{- with first (.count | default 5) $posts }}
 <section>
   <div class="lbl">{{ $d.recent.label | default "// recent writing" }}</div>
@@ -69,7 +70,7 @@
     <a class="note" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Date.Format "Jan 2, 2006" }}</span></a>
     {{- end }}
   </div>
-  <a class="more lk" href="{{ (.section | default "posts") | printf "/%s/" | relURL }}">all posts →</a>
+  <a class="more lk" href="{{ printf "/%s/" $sec | relURL }}">all posts →</a>
 </section>
 {{- end }}
 {{- end }}

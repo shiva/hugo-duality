@@ -7,9 +7,10 @@
 
 {{- with .Content }}<section class="content intro">{{ . }}</section>{{ end }}
 
+{{- $cardsLabel := .Params.cardsLabel | default "// selected" }}
 {{- with .Params.cards }}
 <section>
-  <div class="lbl">// selected</div>
+  <div class="lbl">{{ $cardsLabel }}</div>
   <div class="grid">
     {{- range . }}
     <a class="card" href="{{ .url }}"><h3>{{ .name }} {{ with .badge }}<span class="s">{{ . }}</span>{{ end }}</h3><p>{{ .desc }}</p></a>
