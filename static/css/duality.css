@@ -147,6 +147,10 @@ h2.year{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent
 .pill:hover{border-color:var(--accent);color:var(--accent)}
 .pill .h{color:var(--mut);font-size:10px}
 
+/* back-home row */
+.backrow{padding:18px 0 10px}
+.backrow .back{margin-top:0}
+
 /* prev/next pager */
 .pager{display:flex;justify-content:space-between;gap:14px;padding:30px 0 0;font-family:'JetBrains Mono',monospace;font-size:12.5px}
 .pager a{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);padding-bottom:2px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
