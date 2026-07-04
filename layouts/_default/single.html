@@ -18,7 +18,7 @@
   {{ . }}
 </article>
 {{- end }}
-{{- partial "back.html" . }}
+{{- with .Params.back }}<a class="back" href="{{ .url | default "/" }}">◂ {{ .text | default "back home" }}</a>{{ end }}
 
 {{- with .Params.tags }}
 <div class="tagrow">
