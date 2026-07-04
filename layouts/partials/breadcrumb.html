@@ -4,8 +4,9 @@
 {{- if .Params.tag }}
 <div class="tag">{{ .Params.tag }}</div>
 {{- else if and .Parent (not .Parent.IsHome) }}
+{{- $archived := and (not .Date.IsZero) (in (site.Params.mainSections | default (slice "posts")) .Section) }}
 <div class="tag">// <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title | lower }}</a>
-{{- if not .Date.IsZero }} / <a href="{{ "archives/" | relURL }}#{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</a>
+{{- if $archived }} / <a href="{{ "archives/" | relURL }}#{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</a>
 {{- else }} / {{ .Title | lower }}
 {{- end }}</div>
 {{- else }}
