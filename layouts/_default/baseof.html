@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+{{- partial "head.html" . }}
+<body>
+<div class="page">
+  <div class="wrap">
+    {{- partial "nav.html" . }}
+    {{- block "main" . }}{{ end }}
+    {{- partial "footer.html" . }}
+  </div>
+</div>
+<script src="{{ "js/duality.js" | relURL }}"></script>
+{{- block "scripts" . }}{{ end }}
+</body>
+</html>

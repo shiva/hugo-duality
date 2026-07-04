@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// archive</div>
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+</header>
+
+{{- $pages := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) }}
+<section>
+  {{- range $pages.GroupByDate "2006" }}
+  <div class="year-group">
+    <h2 class="year">{{ .Key }}</h2>
+    <div class="post-rows">
+      {{- range .Pages }}
+      <a class="note" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Date.Format "Jan 2" }}</span></a>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{ end }}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// search</div>
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+</header>
+
+<section>
+  <input id="q" class="search-input" type="search" autocomplete="off"
+         placeholder="{{ .Params.placeholder | default "Type to search…" }}" autofocus>
+  <div id="results" class="post-rows" aria-live="polite"></div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>window.DUALITY_INDEX = {{ "index.json" | relURL }};</script>
+<script src="{{ "js/search.js" | relURL }}"></script>
+{{ end }}

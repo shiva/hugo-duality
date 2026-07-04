@@ -1,0 +1,8 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// 404</div>
+  <h1>Not found<span class="dot">.</span></h1>
+  <p class="soon">That page doesn't exist — or moved. Try <a href="{{ "/" | relURL }}">the homepage</a>{{ if site.GetPage "/search" }} or <a href="{{ "search/" | relURL }}">search</a>{{ end }}.</p>
+  <a class="back" href="{{ "/" | relURL }}">◂ back home</a>
+</header>
+{{ end }}

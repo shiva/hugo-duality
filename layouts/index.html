@@ -1,0 +1,103 @@
+{{ define "main" }}
+{{- $d := site.Params.duality }}
+{{- if $d.enable }}
+{{- $p := $d.product }}{{- $h := $d.hacker }}
+<header>
+  <div class="tag" id="tag">{{ $p.tag }}</div>
+  <h1 id="h1">{{ $p.heading | safeHTML }}</h1>
+  <p class="lede m product fade">{{ $p.lede | safeHTML }}</p>
+  <p class="lede m hacker fade">{{ $h.lede | safeHTML }}</p>
+  <a class="flip-cta" id="flip" role="button" tabindex="0">{{ $p.flip }}</a>
+</header>
+
+{{- with $d.impact }}
+<section>
+  <div class="lbl m product fade">{{ .label | default "// impact" }}</div>
+  <div class="lbl m hacker fade">{{ $d.systems.label | default "// systems" }}</div>
+
+  <div class="m product fade">
+    <h2>{{ .title | default "Track record" }}</h2>
+    <ol class="ladder">
+      {{- range .ladder }}
+      <li>
+        <div class="co">{{ .co }}</div>
+        <div class="ro">{{ .ro | safeHTML }}</div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- with .cta }}<a class="cvbtn" href="{{ .url }}">{{ .text }}</a>{{ end }}
+  </div>
+
+  {{- with $d.systems }}
+  <div class="m hacker fade">
+    <h2>{{ .title | default "What I build" }}</h2>
+    {{- with .intro }}<p class="body">{{ . | safeHTML }}</p>{{ end }}
+    <div class="grid">
+      {{- range .cards }}
+      <a class="card" href="{{ .url }}"><h3>{{ .name }} {{ with .badge }}<span class="s">{{ . }}</span>{{ end }}</h3><p>{{ .desc }}</p></a>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+
+{{- if and $d.operate $d.why }}
+<section>
+  <div class="lbl m product fade">{{ $d.operate.label }}</div>
+  <div class="lbl m hacker fade">{{ $d.why.label }}</div>
+  <div class="m product fade">
+    <h2>{{ $d.operate.title }}</h2>
+    <p class="body">{{ $d.operate.body | safeHTML }}</p>
+  </div>
+  <div class="m hacker fade">
+    <h2>{{ $d.why.title }}</h2>
+    <p class="body">{{ $d.why.body | safeHTML }}</p>
+  </div>
+</section>
+{{- end }}
+
+{{- with $d.recent }}
+{{- if .enable }}
+{{- $posts := where site.RegularPages "Section" (.section | default "posts") }}
+{{- with first (.count | default 5) $posts }}
+<section>
+  <div class="lbl">{{ $d.recent.label | default "// recent writing" }}</div>
+  <h2>{{ $d.recent.title | default "Latest posts" }}</h2>
+  <div class="post-rows">
+    {{- range . }}
+    <a class="note" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Date.Format "Jan 2, 2006" }}</span></a>
+    {{- end }}
+  </div>
+  <a class="more lk" href="{{ (.section | default "posts") | printf "/%s/" | relURL }}">all posts →</a>
+</section>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- with $d.elsewhere }}
+<section>
+  <div class="lbl">// elsewhere</div>
+  <h2>Find me</h2>
+  <div class="out">
+    {{- range . }}
+    <a {{ with .rel }}rel="{{ . }}" {{ end }}href="{{ .url }}">{{ .name }} <span class="h">{{ .handle }}</span></a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<script id="duality-copy" type="application/json">
+{{- dict
+  "product" (dict "tag" $p.tag "h1" $p.heading "flip" $p.flip)
+  "hacker"  (dict "tag" $h.tag "h1" $h.heading "flip" $h.flip)
+| jsonify | safeJS }}
+</script>
+{{- else }}
+{{- /* duality disabled: plain landing — render _index.md content */}}
+<header class="sub-hero">
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+</header>
+<section class="content">{{ .Content }}</section>
+{{- end }}
+{{ end }}

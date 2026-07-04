@@ -1,0 +1,17 @@
+<nav>
+  <a href="{{ "/" | relURL }}" class="mk">{{ site.Params.wordmark | default site.Title }}</a>
+  <span class="right">
+    <span class="links">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      <a class="lnk{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+      {{- end }}
+    </span>
+    {{- if and .IsHome site.Params.duality.enable }}
+    <span class="switch" id="switch" role="switch" aria-label="Switch to Hacker mode" aria-checked="false" tabindex="0">
+      <span class="prod on">{{ site.Params.duality.product.label | default "Product" }}</span><span class="hack">{{ site.Params.duality.hacker.label | default "Hacker" }}</span>
+    </span>
+    {{- end }}
+    <button class="toggle" id="toggle" aria-label="Toggle theme">☀</button>
+  </span>
+</nav>

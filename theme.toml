@@ -1,0 +1,12 @@
+name = "Duality"
+license = "MIT"
+licenselink = "https://github.com/shiva/hugo-duality/blob/main/LICENSE"
+description = "Two-voice personal site theme: product/hacker mode flip, light/dark/auto, editorial type. One narrow column, hairline rules, no shadows."
+homepage = "https://github.com/shiva/hugo-duality"
+tags = ["blog", "personal", "dark-mode", "minimal", "responsive"]
+features = ["dark mode", "mode flip", "archives", "search", "taxonomies"]
+min_version = "0.112.0"
+
+[author]
+  name = "Shivanand Velmurugan"
+  homepage = "https://shiv.me/"

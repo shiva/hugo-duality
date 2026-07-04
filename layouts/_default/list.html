@@ -1,0 +1,38 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// {{ .Title | lower }}</div>
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+  {{- with .Params.lede }}<p class="soon">{{ . | safeHTML }}</p>{{ end }}
+</header>
+
+{{- with .Content }}<section class="content intro">{{ . }}</section>{{ end }}
+
+{{- with .Params.cards }}
+<section>
+  <div class="lbl">// selected</div>
+  <div class="grid">
+    {{- range . }}
+    <a class="card" href="{{ .url }}"><h3>{{ .name }} {{ with .badge }}<span class="s">{{ . }}</span>{{ end }}</h3><p>{{ .desc }}</p></a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- if $pages }}
+<section>
+  {{- $paginator := .Paginate $pages }}
+  <div class="post-rows">
+    {{- range $paginator.Pages }}
+    <a class="note" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.description }} — {{ . }}{{ end }}</span></a>
+    {{- end }}
+  </div>
+  {{- if gt $paginator.TotalPages 1 }}
+  <div class="pager">
+    {{- if $paginator.HasPrev }}<a class="prev" href="{{ $paginator.Prev.URL }}">◂ newer</a>{{ else }}<span></span>{{ end }}
+    {{- if $paginator.HasNext }}<a class="next" href="{{ $paginator.Next.URL }}">older ▸</a>{{ end }}
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

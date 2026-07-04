@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// {{ .Data.Singular }}</div>
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+</header>
+
+<section>
+  <div class="post-rows">
+    {{- range .Pages.ByDate.Reverse }}
+    <a class="note" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Date.Format "Jan 2, 2006" }}</span></a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

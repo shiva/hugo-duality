@@ -1,0 +1,4 @@
+<footer>
+  <span>{{ site.Copyright | default (printf "© %s" site.Title) | safeHTML }}</span>
+  <span>{{ site.Params.footerTag | default "" }}</span>
+</footer>

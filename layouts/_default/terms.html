@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="sub-hero">
+  <div class="tag">// {{ .Title | lower }}</div>
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+</header>
+
+<section>
+  <div class="tagrow terms">
+    {{- range .Pages.ByTitle }}
+    <a class="pill" href="{{ .RelPermalink }}">#{{ .Title }} <span class="h">{{ len .Pages }}</span></a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}
