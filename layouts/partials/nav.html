@@ -4,7 +4,8 @@
     <span class="links">
       {{- $current := . }}
       {{- range site.Menus.main }}
-      <a class="lnk{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+      {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $current.RelPermalink .URL)) }}
+      <a class="lnk{{ if $active }} active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
       {{- end }}
     </span>
     {{- if and .IsHome site.Params.duality.enable }}
